@@ -79,6 +79,7 @@ function load_script(src) {
 async function main() {
   await load_script('src/core.js');
   logger.init();
+  logger.info('Autoloader build r4 \u2014 pldmgr handoff armed');
 
   const auto_load_payload_manager = /(?:\?|&)auto=pldmgr\b/.test(window.location.search);
   // The auto mode uses the browser HTTP handoff after success. It must not
@@ -142,6 +143,64 @@ async function main() {
 
   show_success();
   logger.info(`pid = ${result.verdict}`);
+
+  if (auto_load_payload_manager) {
+    await handoff_payload_manager();
+  }
+}
+//#endregion
+
+//#region Payload Manager handoff
+const PLDMGR_ELF = 'payloads/pldmgr_v0.6.6.elf';
+const ELFLDR_HANDOFF_URL = 'http://127.0.0.1:9021/__wkal_handoff';
+const ELFLDR_START_DELAY_MS = 500;
+const ELFLDR_RETRY_MS = 200;
+const ELFLDR_RETRIES = 50;
+
+function sleep_ms(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+// Hands the cached Payload Manager ELF to the elfldr that ElNino started on
+// port 9021. The elfldr build shipped with this mirror accepts a plain browser
+// POST whose body is the raw ELF and spawns it like any other socket payload.
+async function handoff_payload_manager() {
+  set_status('Loading Payload Manager...');
+  logger.info('Waiting for elfldr, then loading the cached Payload Manager...');
+  await sleep_ms(ELFLDR_START_DELAY_MS);
+
+  let bytes;
+  try {
+    const response = await fetch(PLDMGR_ELF);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    bytes = new Uint8Array(await response.arrayBuffer());
+  } catch (error) {
+    throw new Error('Could not load cached ' + PLDMGR_ELF + ': ' + (error && error.message ? error.message : error));
+  }
+  if (bytes.length < 4 || bytes[0] !== 0x7f || bytes[1] !== 0x45 || bytes[2] !== 0x4c || bytes[3] !== 0x46) {
+    throw new Error(PLDMGR_ELF + ' is not an ELF binary.');
+  }
+
+  for (let attempt = 0; attempt < ELFLDR_RETRIES; attempt++) {
+    try {
+      const handoff = await fetch(ELFLDR_HANDOFF_URL, {
+        method: 'POST',
+        mode: 'cors',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain' },
+        body: bytes,
+      });
+      if (!handoff.ok) throw new Error('elfldr returned HTTP ' + handoff.status);
+      logger.info(`Payload Manager sent to elfldr (${bytes.length} bytes).`);
+      set_status('Payload Manager loaded');
+      return;
+    } catch (error) {
+      if (attempt + 1 >= ELFLDR_RETRIES) {
+        throw new Error('elfldr handoff failed: ' + (error && error.message ? error.message : error));
+      }
+      await sleep_ms(ELFLDR_RETRY_MS);
+    }
+  }
 }
 //#endregion
 
