@@ -141,7 +141,7 @@ const runInstaller = options => setup('frontend/installer-page/index.html',
 
   // ElNino firmwares cache the same-origin mirror before opening it. The
   // external GitHub Pages URL is intentionally never used at runtime.
-  for (const fw of ['14.22', '14.23']) {
+  for (const fw of ['14.00', '14.10', '14.20', '14.22', '14.23']) {
     const elnino = setup('frontend/installer-page/index.html', { fw });
     assert(Object.keys(elnino.listeners).length > 0, fw + ': ElNino caching must start immediately');
     assert.match(elnino.nodes.status.textContent, /Caching offline ElNino/);
@@ -266,7 +266,7 @@ const runInstaller = options => setup('frontend/installer-page/index.html',
   assert.equal(pUnsupported.target(), undefined);
   assert.match(pUnsupported.nodes.status.textContent, /Unsupported/);
 
-  for (const fw of ['14.22', '14.23']) {
+  for (const fw of ['14.00', '14.10', '14.20', '14.22', '14.23']) {
     const pElnino = setup('frontend/pointer/index.html', { fw });
     await flush();
     assert.equal(pElnino.target(), '/elnino/index.html', fw + ': pointer must use the cached ElNino copy');

@@ -27,24 +27,23 @@ window.onunhandledrejection = function (event) {
 
 //#region Loader
 const LOAD_TIMEOUT_MS = 15000;
-const PAYLOAD_MANAGER_URL = 'http://127.0.0.1:8084/';
 
-async function payload_manager_is_running() {
-  try {
-    // Payload Manager exposes a normal HTTP dashboard on 8084. A no-cors
-    // request lets us distinguish a live local service from connection refusal
-    // without reading cross-origin response data or touching elfldr:9021.
-    await Promise.race([
-      fetch(PAYLOAD_MANAGER_URL, { mode: 'no-cors', cache: 'no-store' }),
-      new Promise((resolve, reject) => setTimeout(() => reject(new Error('probe timeout')), 1200)),
-    ]);
-    return true;
-  } catch (ignore) {
-    return false;
-  }
-}
+// Base URL for the rest of the src/ chain. Derived from where main.js itself
+// was loaded from, so if index.html fell back to the GitHub Pages copy of
+// main.js, its dependencies are pulled from the same origin rather than from
+// the (possibly broken) host the page is served on.
+const CHAIN_BASE = (function () {
+  const self = document.currentScript && document.currentScript.src;
+  // Strip the trailing "src/main.js" (and any query string) to get the root
+  // that contains the src/ directory.
+  const m = self && self.match(/^(.*\/)src\/main\.js(?:\?.*)?$/);
+  return m ? m[1] : '';
+})();
 
 function load_script(src) {
+  if (CHAIN_BASE && src.indexOf('://') === -1) {
+    src = CHAIN_BASE + src;
+  }
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     const timer = setTimeout(() => {
@@ -81,14 +80,8 @@ async function main() {
   await load_script('src/core.js');
   logger.init();
 
-  if (await payload_manager_is_running()) {
-    logger.info('PS5 is already jailbroken: Payload Manager is already running on port 8084.');
-    show_already_jailbroken();
-    return;
-  }
-
   const auto_load_payload_manager = /(?:\?|&)auto=pldmgr\b/.test(window.location.search);
-  // The new auto mode uses the browser HTTP handoff after success. It must not
+  // The auto mode uses the browser HTTP handoff after success. It must not
   // activate the old native preflight guard in the boot script.
   window.__ELNINO_LOAD_PAYLOAD_MANAGER = false;
 
@@ -149,14 +142,6 @@ async function main() {
 
   show_success();
   logger.info(`pid = ${result.verdict}`);
-
-  // Only the landing page's combined launcher enables this automatic handoff.
-  // ElNino itself has no secondary Payload Manager button.
-  if (auto_load_payload_manager) {
-    await load_script('src/post-jailbreak.js');
-    logger.info('Loading Payload Manager through the local elfldr handoff...');
-    await post_jailbreak_handoff();
-  }
 }
 //#endregion
 
@@ -192,18 +177,6 @@ function show_success() {
       el.hidden = false;
     }
     set_status('Jailbroken');
-  } catch (ignore) {}
-}
-
-function show_already_jailbroken() {
-  try {
-    const el = document.getElementById('success-banner');
-    if (el) {
-      el.innerHTML =
-        '\u2705 <strong>PS5 is already jailbroken.</strong> Payload Manager is already running on port 8084.';
-      el.hidden = false;
-    }
-    set_status('Already jailbroken');
   } catch (ignore) {}
 }
 //#endregion

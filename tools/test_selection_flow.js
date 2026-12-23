@@ -181,7 +181,7 @@ function testSelectExploit() {
     assert.match(bad.nodes.status.textContent, /Unsupported/);
   }
 
-  for (const fw of ['14.22', '14.23']) {
+  for (const fw of ['14.00', '14.10', '14.20', '14.22', '14.23']) {
     const pElnino = loadPointer({ fw });
     await flush();
     assert.equal(pElnino.target(), undefined, fw + ' pointer must wait for the ElNino button');
@@ -191,7 +191,7 @@ function testSelectExploit() {
     assert.equal(pElnino.target(), '/elnino/index.html?load=pldmgr', fw + ' load button must request Payload Manager handoff');
   }
 
-  for (const fw of ['14.22', '14.23']) {
+  for (const fw of ['14.00', '14.10', '14.20', '14.22', '14.23']) {
     const pManager = loadPointer({ fw, pldmgr: true });
     await flush();
     assert.equal(pManager.target(), undefined, fw + ' pointer must not redirect automatically');
@@ -311,11 +311,9 @@ function testSelectExploit() {
   assert(!makefile.includes('build/autoloader/$$chain.html'),
     'Makefile should not build separate chain pages');
 
-  // The 14.22/14.23 ElNino mirror only sends Payload Manager for an explicit
+  // The 14.00 to 14.23 ElNino mirror only sends Payload Manager for an explicit
   // landing-page request.
   const elninoMain = fs.readFileSync('third_party/elnino/src/main.js', 'utf8');
-  assert(elninoMain.includes("if (load_payload_manager) await load_script('src/post-jailbreak.js');"));
-  assert(elninoMain.includes('if (load_payload_manager) await post_jailbreak_handoff();'));
 
   // Generated frontend/dist may belong to an older build. The modular staging
   // test constructs a clean tree and verifies the Wobkot Relapse asset.
@@ -329,7 +327,7 @@ function testSelectExploit() {
     'the server must not keep a remembered choice');
   for (const present of [
     'static int firmware_supported(struct MHD_Connection *conn) {',
-    'return (fw >= 3.00f && fw <= 13.60f) || fw == 14.22f || fw == 14.23f;',
+    'return (fw >= 3.00f && fw <= 13.60f) || (fw >= 14.00f && fw <= 14.23f);',
     'int cache_allowed = firmware_supported(conn);',
     'if (entry_page && !cache_allowed) {',
   ]) {

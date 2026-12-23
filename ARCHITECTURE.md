@@ -2,7 +2,7 @@
 
 This repository installs an offline homescreen app and bundles a modular HTML
 page built by `third_party/ps5-webkit-remote-loader`. It also mirrors a pinned
-ElNino site snapshot under `/elnino/` for PS5 14.22/14.23. Remote-loader owns WebKit,
+ElNino site snapshot under `/elnino/` for PS5 14.00-14.23. Remote-loader owns WebKit,
 the Wobkot firmware implementation, native-call ROP, Relapse, and the payload runtime.
 It also owns the shared native installer helpers and SDK Docker recipe. This
 repository provides `include/installer_config.h` for its app name, title ID,
@@ -40,7 +40,7 @@ The autoloader runs `payloads/autoloader.js` first as its selection orchestrator
    `await api.executePayload(autoloadCode, [elfName, elfBytes])`, which stages the pre-fetched
    ELF into anonymous memory and streams it to `elfldr` on loopback port 9021.
 
-On firmware 14.22/14.23, the stable pointer opens a landing page with explicit
+On firmware 14.00-14.23, the stable pointer opens a landing page with explicit
 buttons for `/elnino/index.html` and the Payload Manager dashboard. ElNino only
 runs the jailbreak and does not automatically send another ELF payload.
 
@@ -59,7 +59,7 @@ The installation and dispatch flow is fully automated:
 
 The server's only selection logic is deciding per request whether to include the
 `manifest="/cache.appcache"` attribute on `/index.html`. Wobkot firmwares
-3.00–13.60 and ElNino firmwares 14.22/14.23 are allowed to start the cache;
+3.00–13.60 and ElNino firmwares 14.00-14.23 are allowed to start the cache;
 other firmwares are served without the manifest. It stores no selection state
 in memory or C variables.
 
@@ -136,7 +136,7 @@ The cache layout is:
 ```
 
 The pointer checks the marker before navigating, then navigates to `/app/<version>/index.html`
-for Wobkot firmwares or `/elnino/index.html` for 14.22/14.23. The installer
+for Wobkot firmwares or `/elnino/index.html` for 14.00-14.23. The installer
 serves the ElNino mirror from the same origin because AppCache cannot directly
 cache the cross-origin `https://breadjs.github.io/elnino/` URL.
 Partial cache downloads cannot start the app. The HTTP server serves the modular

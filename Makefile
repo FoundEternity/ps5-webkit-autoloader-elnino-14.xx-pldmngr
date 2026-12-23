@@ -111,8 +111,9 @@ registry: version page $(INSTALLER_LOGO)
 	cp -R build/autoloader/. $(STAGE)/app/$(BUILD_VERSION)/
 	@mkdir -p $(STAGE)/elnino
 	cp -R $(ELNINO_DIR)/. $(STAGE)/elnino/
-	# ElNino's listener must understand the browser POST handoff as well.
-	cp third_party/ps5-elfldr/elfldr-ps5.elf $(STAGE)/elnino/elfldr.elf
+	rm -rf $(STAGE)/elnino/.git
+	# Keep ElNino's own elfldr.elf: the boot chain and its embedded
+	# SceRedisServer bootstrap are calibrated against that exact build.
 	@echo "$(BUILD_VERSION)" > $(STAGE)/VERSION
 	$(PYTHON) tools/gen_file_registry.py $(STAGE) $(word 1,$(REGISTRY)) $(word 2,$(REGISTRY))
 

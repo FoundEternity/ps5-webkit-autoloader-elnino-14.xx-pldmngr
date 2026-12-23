@@ -6,8 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 * Unsupported-firmware messaging on the installer and homescreen-pointer pages
-  now links to [ElNino](https://breadjs.github.io/elnino/) for firmware 14.22
-  and 14.23, instead of just reporting them as unsupported. Wobkot Relapse
+  now links to [ElNino](https://breadjs.github.io/elnino/) for firmware 14.00
+  to 14.23, instead of just reporting them as unsupported. Wobkot Relapse
   itself is unchanged and still only covers 3.00-13.60; this does not add a
   kernel exploit for 14.x to this repository.
 
