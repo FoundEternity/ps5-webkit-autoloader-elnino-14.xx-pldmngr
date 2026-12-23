@@ -111,7 +111,6 @@ registry: version page $(INSTALLER_LOGO)
 	cp -R build/autoloader/. $(STAGE)/app/$(BUILD_VERSION)/
 	@mkdir -p $(STAGE)/elnino
 	cp -R $(ELNINO_DIR)/. $(STAGE)/elnino/
-	rm -rf $(STAGE)/elnino/.git
 	# Keep ElNino's own elfldr.elf: the boot chain and its embedded
 	# SceRedisServer bootstrap are calibrated against that exact build.
 	@echo "$(BUILD_VERSION)" > $(STAGE)/VERSION
