@@ -447,6 +447,7 @@ async function fr_walk_step(idx) {
 
 async function fr_init_walk() {
   try {
+    mark_time('fontranges: client walk start');
     for (let i = 0; i < 3; i++) fr_sync_cycle(fr_plan[3 + i]);
     await fr_async_redirect(fr_ptr(fr_leaked_lo, fr_leaked_hi), 'FA');
 
@@ -528,6 +529,7 @@ function fr_find_wrapper() {
 
 function fr_finish_init() {
   try {
+    mark_time('fontranges: client walk done');
     fr_log('HANDOFF_BEGIN', 'cf=0x' + hex64(fr_cf));
     const found = fr_find_wrapper();
     if (!found) {
@@ -564,6 +566,7 @@ function fr_finish_init() {
 
     configure_map_face = fr_configure_map_face;
     fr_log('HANDOFF_READY', 'wrapper=0x' + hex64(found.weak_face) + '|backing=0x' + hex64(found.backing) + '|cf=0x' + hex64(fr_cf));
+    mark_time('fontranges: handoff -> native');
     boot_native_stage(fr_handoff).catch((error) => verdict('STAGE_BOOT|' + String((error && error.message) || error).slice(0, 120), 'fail'));
   } catch (e) {
     fr_abort('HANDOFF_' + String((e && e.message) || e).slice(0, 120));
@@ -571,6 +574,7 @@ function fr_finish_init() {
 }
 
 function fr_init_stage_two() {
+  mark_time('fontranges: stage 2');
   fr_stage = 2;
   const face2 = new FontFace('FR2', 'local(serif)', { unicodeRange: 'U+2-10FFFF' });
   face2.loaded;
@@ -605,6 +609,7 @@ function fr_init_stage_two() {
 }
 
 function fr_init_stage_one() {
+  mark_time('fontranges: stage 1');
   const face1 = new FontFace('FR1', 'local(serif)');
   fr_stage = 1;
   face1.loaded;
@@ -693,9 +698,11 @@ function fr_prepare() {
 
 async function fontranges_main() {
   if (!check_environment()) return userland_done;
+  mark_time('fontranges: start');
   logger.info('fontRanges native entry: read-only bootstrap');
   try { new Worker('/hb.js'); } catch (ignore_hb) {}
   fr_prepare();
+  mark_time('fontranges: prepared (256 canvases)');
   read_memory = fr_read_memory;
   fail_after(120000);
   fr_init_stage_one();

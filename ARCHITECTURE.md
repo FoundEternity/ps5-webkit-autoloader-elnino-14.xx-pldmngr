@@ -132,7 +132,7 @@ The cache layout is:
 /app/<version>/__complete__  version marker, last in CACHE
 /elnino/index.html           locally mirrored ElNino entry page
 /elnino/...                  ElNino scripts, firmware data, logo and elfldr
-/elnino/pldmgr-ng_v0.7.8.elf optional cached Payload Manager ELF
+/elnino/payloads/pldmgr-ng_v0.7.8.elf optional cached Payload Manager NG ELF
 ```
 
 The pointer checks the marker before navigating, then navigates to `/app/<version>/index.html`

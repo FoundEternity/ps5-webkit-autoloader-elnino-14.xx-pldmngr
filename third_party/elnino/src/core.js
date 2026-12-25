@@ -310,6 +310,38 @@ function read_null_terminated_string(address) {
 }
 //#endregion
 
+//#region Timing
+// Phase timers: ON by default (no URL parameter needed), so every run prints the
+// [time] lines for all recorded steps once settle() is reached. Marks only push
+// into an array (no DOM/log work mid-run) and are printed in one batch at the end.
+// Can be silenced with ?timing=0 if ever needed.
+const __perf_enabled = (function () {
+  try { return !/(?:\?|&)timing=0\b/.test(window.location.search || ''); } catch (e) { return true; }
+})();
+const __perf_t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+const __perf_marks = [];
+function perf_now() {
+  return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+}
+function mark_time(label) {
+  if (!__perf_enabled) return;
+  try {
+    const now = perf_now();
+    const prev = __perf_marks.length ? __perf_marks[__perf_marks.length - 1].t : __perf_t0;
+    __perf_marks.push({ label: String(label), t: now, dt: now - prev });
+  } catch (ignore_mark) {}
+}
+function __dump_timing() {
+  try {
+    if (!__perf_enabled || !__perf_marks.length) return;
+    for (let i = 0; i < __perf_marks.length; i++) {
+      const m = __perf_marks[i];
+      logger.info(`[time] ${m.label}: +${m.dt.toFixed(0)} ms (total ${(m.t - __perf_t0).toFixed(0)} ms)`);
+    }
+  } catch (ignore_dump) {}
+}
+//#endregion
+
 //#region Result
 class ExploitError extends Error {
   constructor(code, data) {
@@ -329,6 +361,7 @@ function fields(data) {
 function settle(value, ok) {
   if (terminal) return;
   terminal = true;
+  if (typeof __dump_timing === 'function') __dump_timing();
   beacon('VERDICT', value);
   flush_beacons();
   resolve_userland({ ok, verdict: value });
