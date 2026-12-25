@@ -3,8 +3,8 @@
 window.__PS5_FAST_BOOT = true;
 
 // Speed tunables (override from the URL for console A/B tests):
-//   ?wait=<ms>     p12_setup_wait() nanosleep duration (default 5 ms, was 100 ms)
-//   ?spin=<ms>     cap for p12fdSpin() busy-wait calls (default 10 ms, was 100-150 ms)
+//   ?wait=<ms>     p12_setup_wait() nanosleep duration (default 1 ms, was 100 ms)
+//   ?spin=<ms>     cap for p12fdSpin() busy-wait calls (default 2 ms, was 100-150 ms)
 //   ?gpuwait=<ms>  the one long GPU DMA completion wait (default 1000 ms)
 const P12_QUERY = (function () {
   try { return window.location.search || ''; } catch (e) { return ''; }
@@ -15,9 +15,9 @@ function p12_query_ms(name, fallback) {
   const v = Number(m[1]);
   return Number.isFinite(v) ? Math.max(0, Math.min(5000, v)) : fallback;
 }
-const P12_WAIT_MS = p12_query_ms('wait', 5);
+const P12_WAIT_MS = p12_query_ms('wait', 1);
 const P12_WAIT_NS = P12_WAIT_MS * 1000000;
-const P12_SPIN_MS = p12_query_ms('spin', 10);
+const P12_SPIN_MS = p12_query_ms('spin', 2);
 const P12_GPU_WAIT_NS = p12_query_ms('gpuwait', 1000) * 1000000;
 
 // Inlined from src/poc/payload.js to avoid the dynamic load on the boot path.

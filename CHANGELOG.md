@@ -32,6 +32,12 @@ All notable changes to this project will be documented in this file.
   panels, cyan -> violet -> pink gradient accents, pink secondary highlight.
 * Supported-firmware labels on the installer and homescreen pointer pages
   now read `14.00 - 14.43`.
+* ElNino mirror synced with eymenhuda's fork v1.0.5 speed work: FontRanges
+  per-redirect yield 80 -> 10 ms (`?fryield=<ms>`) and stage delays
+  100 -> 10 ms (`?frdelay=<ms>`), native kernel waits `p12_setup_wait`
+  1 ms (`?wait=<ms>`) and `p12fdSpin` cap 2 ms (`?spin=<ms>`), plus opt-in
+  live probe/timing streaming (`?livedetail=1` / `?liveall=1`). The 500 ms
+  elfldr handoff delay was already in place.
 
 ## [v0.9.0] - 2026-12-07
 

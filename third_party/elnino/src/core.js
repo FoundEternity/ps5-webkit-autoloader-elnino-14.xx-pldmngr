@@ -100,6 +100,10 @@ const SCREEN_STEPS = [
   ['p12esc2-elx-ret', 'ELF: entry returned'],
 ];
 
+// Live detailed streaming is opt-in: DOM logging during the exploit can disturb heap/timing.
+const __LIVE_DETAIL = (function () { try { return /(?:\?|&)(?:livedetail|liveall)=1\b/.test(window.location.search || ''); } catch (e) { return false; } })();
+let __live_detail_on = false;
+try { if (/(?:\?|&)liveall=1\b/.test(window.location.search || '')) __live_detail_on = true; } catch (e) {}
 const screen_shown = new Set();
 
 function screen_step(tag, data) {
@@ -132,9 +136,18 @@ function screen_step(tag, data) {
       return;
     }
 
-    if (!label || screen_shown.has(label)) return; // one line per step
-    screen_shown.add(label);
-    logger.info(`\u2713 ${label}`);
+    if (label && !screen_shown.has(label)) {
+      screen_shown.add(label);
+      logger.info(`\u2713 ${label}`);
+    }
+    // Live detailed stream of every probe/stage event in the log panel.
+    // It starts only after the heap-sensitive FontRanges phase hands off to
+    // native (DOM logging during the heap groom breaks the observer lookup);
+    // ?liveall=1 enables it from the start, ?livedetail=0 disables it.
+    if (key === 'HANDOFF_READY') __live_detail_on = true;
+    if (__LIVE_DETAIL && __live_detail_on && (tag === 'PROBE-POST' || tag === 'PROBE-PRE') && d) {
+      try { logger.info(`[probe] ${d}`); } catch (ignore_live_probe) {}
+    }
   } catch (ignore_screen_step) {}
 }
 //#endregion
@@ -328,7 +341,14 @@ function mark_time(label) {
   try {
     const now = perf_now();
     const prev = __perf_marks.length ? __perf_marks[__perf_marks.length - 1].t : __perf_t0;
-    __perf_marks.push({ label: String(label), t: now, dt: now - prev });
+    const m = { label: String(label), t: now, dt: now - prev, live: false };
+    __perf_marks.push(m);
+    // Live timing line once the heap-sensitive phase is over; earlier marks
+    // stay buffered and are dumped together at settle.
+    if (__LIVE_DETAIL && __live_detail_on && typeof logger !== 'undefined') {
+      m.live = true;
+      logger.info(`[time] ${m.label}: +${m.dt.toFixed(0)} ms (total ${(m.t - __perf_t0).toFixed(0)} ms)`);
+    }
   } catch (ignore_mark) {}
 }
 function __dump_timing() {
@@ -336,6 +356,7 @@ function __dump_timing() {
     if (!__perf_enabled || !__perf_marks.length) return;
     for (let i = 0; i < __perf_marks.length; i++) {
       const m = __perf_marks[i];
+      if (m.live) continue;
       logger.info(`[time] ${m.label}: +${m.dt.toFixed(0)} ms (total ${(m.t - __perf_t0).toFixed(0)} ms)`);
     }
   } catch (ignore_dump) {}
