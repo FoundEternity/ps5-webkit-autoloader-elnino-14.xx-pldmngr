@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">PS5 WebKit Autoloader</h1>
 &nbsp;
-<p align="center">Automatically loads the WebKit exploit and your elf payloads.<br>Supports Wobkot firmwares <b>3.00&ndash;13.60</b> and the cached ElNino path on <b>14.00-14.23</b> and <b>14.40-14.42</b>.</p>
+<p align="center">Automatically loads the WebKit exploit and your elf payloads.<br>Supports Wobkot firmwares <b>3.00&ndash;13.60</b> and the cached ElNino path on <b>14.00-14.42</b></p>
 
 <p align="center">
     <b>Other Autoloaders:</b><br>
