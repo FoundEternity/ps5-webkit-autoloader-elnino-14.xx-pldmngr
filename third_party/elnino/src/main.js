@@ -80,7 +80,7 @@ async function main() {
   await load_script('src/core.js');
   logger.init();
   mark_time('main: start');
-  logger.info('Eternity ElNino Autoloader v1.1 \u2014 pldmgr-ng handoff armed');
+  logger.info('Eternity ElNino Autoloader v1.1 \u2014 pldmgr 0.6.6 handoff armed');
 
   const auto_load_payload_manager = /(?:\?|&)auto=pldmgr\b/.test(window.location.search);
   // The auto mode uses the browser HTTP handoff after success. It must not
@@ -154,7 +154,7 @@ async function main() {
 //#endregion
 
 //#region Payload Manager handoff
-const PLDMGR_ELF = 'payloads/pldmgr-ng_v0.7.8.elf';
+const PLDMGR_ELF = 'payloads/pldmgr_v0.6.6.elf';
 const ELFLDR_HANDOFF_URL = 'http://127.0.0.1:9021/__wkal_handoff';
 const ELFLDR_START_DELAY_MS = 500;
 const ELFLDR_RETRY_MS = 200;

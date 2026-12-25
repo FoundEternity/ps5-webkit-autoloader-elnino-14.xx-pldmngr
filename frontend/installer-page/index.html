@@ -159,7 +159,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(2, 6, 23, 0.85);
+      background: rgba(4, 7, 26, 0.88);
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -219,9 +219,9 @@
     }
 
     #cacheCorruptOverlay .btn.primary {
-      background: #2563eb;
-      background: -webkit-linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
-      color: #fff;
+      background: #56c8ff;
+      background: -webkit-linear-gradient(90deg, #56c8ff 0%, #ff8ad8 100%);
+      color: #08102c;
     }
 
     #cacheCorruptOverlay .btn.secondary {
@@ -293,72 +293,72 @@
   <style>
     /* Approved console-style visual layer; the installer IDs above remain
        unchanged because the AppCache logic uses them. */
-    body { display:block; min-height:100vh; height:auto; overflow:auto; background:#071522; color:#e8f3fb; text-align:left; }
+    body { display:block; min-height:100vh; height:auto; overflow:auto; background:#070b22; color:#eef3ff; text-align:left; }
     body:before { content:""; position:fixed; inset:0; z-index:-1; background:linear-gradient(90deg,#ffffff03 1px,transparent 1px),linear-gradient(#ffffff03 1px,transparent 1px); background-size:64px 64px; mask-image:linear-gradient(to bottom,#000,transparent 78%); }
     .installer-shell { width:min(1120px,calc(100% - 52px)); min-height:100vh; margin:auto; display:flex; flex-direction:column; }
-    .installer-header { height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #25465e; }
+    .installer-header { height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #2a3572; }
     .installer-brand { display:flex; align-items:center; gap:12px; }
     .installer-brand .logo { width:31px; height:31px; margin:0; object-fit:contain; }
     .installer-brand-name { font-size:12px; font-weight:800; letter-spacing:.18em; }
-    .installer-brand-sub { margin-top:3px; color:#94aec2; font:10px ui-monospace,SFMono-Regular,monospace; letter-spacing:.12em; }
-    .installer-version { color:#94aec2; font:11px ui-monospace,SFMono-Regular,monospace; }
+    .installer-brand-sub { margin-top:3px; color:#96a6dd; font:10px ui-monospace,SFMono-Regular,monospace; letter-spacing:.12em; }
+    .installer-version { color:#96a6dd; font:11px ui-monospace,SFMono-Regular,monospace; }
     .installer-main { flex:1; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr); gap:1px; align-items:center; }
     .installer-primary { padding:70px 76px 70px 0; }
-    .installer-index { margin-bottom:20px; color:#69b4ed; font:11px ui-monospace,SFMono-Regular,monospace; letter-spacing:.16em; }
+    .installer-index { margin-bottom:20px; color:#7fdcff; font:11px ui-monospace,SFMono-Regular,monospace; letter-spacing:.16em; }
     .installer-primary h1 { max-width:590px; margin:0; font-size:clamp(42px,6vw,76px); line-height:.96; letter-spacing:-.065em; font-weight:780; }
-    .installer-primary #status { max-width:500px; margin:24px 0 4px; color:#e8f3fb; font-size:16px; line-height:1.5; }
-    .installer-primary #detail { max-width:500px; margin:0 0 42px; color:#94aec2; font-size:14px; line-height:1.6; }
-    .installer-progress-label { display:flex; align-items:baseline; justify-content:space-between; max-width:570px; margin-bottom:10px; color:#e8f3fb; font:12px ui-monospace,SFMono-Regular,monospace; }
-    #progress { max-width:570px; height:5px; margin:0; border:0; border-radius:0; background:#173249; }
-    #progressBar { background:#69b4ed; background:-webkit-linear-gradient(90deg,#2878d4 0%,#69b4ed 100%); box-shadow:0 0 18px #69b4ed99; }
-    #percent { color:#e8f3fb; font-size:10px; }
+    .installer-primary #status { max-width:500px; margin:24px 0 4px; color:#eef3ff; font-size:16px; line-height:1.5; }
+    .installer-primary #detail { max-width:500px; margin:0 0 42px; color:#96a6dd; font-size:14px; line-height:1.6; }
+    .installer-progress-label { display:flex; align-items:baseline; justify-content:space-between; max-width:570px; margin-bottom:10px; color:#eef3ff; font:12px ui-monospace,SFMono-Regular,monospace; }
+    #progress { max-width:570px; height:5px; margin:0; border:0; border-radius:0; background:#161e52; }
+    #progressBar { background:#7fdcff; background:-webkit-linear-gradient(90deg,#56c8ff 0%,#7fdcff 100%); box-shadow:0 0 18px #7fdcff99; }
+    #percent { color:#eef3ff; font-size:10px; }
     #cacheActions { margin-top:38px; }
-    #cacheButton { margin:0; padding:14px 24px; border:1px solid #69b4ed; border-radius:3px; color:#071522; background:#69b4ed; font:700 13px ui-monospace,SFMono-Regular,monospace; letter-spacing:.04em; }
-    .installer-side { border-left:1px solid #25465e; padding:0 0 0 30px; }
-    .installer-side-head { display:flex; justify-content:space-between; padding:0 0 14px; border-bottom:1px solid #25465e; color:#94aec2; font:10px ui-monospace,SFMono-Regular,monospace; letter-spacing:.12em; }
-    .installer-asset { display:grid; grid-template-columns:10px 1fr auto; align-items:center; gap:11px; min-height:62px; border-bottom:1px solid #25465e80; }
+    #cacheButton { margin:0; padding:14px 24px; border:1px solid #7fdcff; border-radius:3px; color:#070b22; background:#7fdcff; font:700 13px ui-monospace,SFMono-Regular,monospace; letter-spacing:.04em; }
+    .installer-side { border-left:1px solid #2a3572; padding:0 0 0 30px; }
+    .installer-side-head { display:flex; justify-content:space-between; padding:0 0 14px; border-bottom:1px solid #2a3572; color:#96a6dd; font:10px ui-monospace,SFMono-Regular,monospace; letter-spacing:.12em; }
+    .installer-asset { display:grid; grid-template-columns:10px 1fr auto; align-items:center; gap:11px; min-height:62px; border-bottom:1px solid #2a357280; }
     .installer-asset-dot { width:6px; height:6px; border-radius:50%; background:#67e8a0; box-shadow:0 0 9px #67e8a0; }
     .installer-asset-name { font:12px ui-monospace,SFMono-Regular,monospace; }
-    .installer-asset-path { margin-top:4px; color:#94aec2; font:10px ui-monospace,SFMono-Regular,monospace; }
+    .installer-asset-path { margin-top:4px; color:#96a6dd; font:10px ui-monospace,SFMono-Regular,monospace; }
     .installer-asset-state { color:#67e8a0; font:10px ui-monospace,SFMono-Regular,monospace; }
-    #logContainer { display:block; min-height:150px; height:150px; margin-top:30px; padding:16px; border:1px solid #25465e; border-radius:0; background:#06101a; color:#b6c8d6; font:11px/1.8 ui-monospace,SFMono-Regular,monospace; }
+    #logContainer { display:block; min-height:150px; height:150px; margin-top:30px; padding:16px; border:1px solid #2a3572; border-radius:0; background:#060a1e; color:#a9b8e6; font:11px/1.8 ui-monospace,SFMono-Regular,monospace; }
     #logContainer[hidden] { display:none; }
-    .installer-log-title { margin-top:30px; color:#94aec2; font:10px ui-monospace,SFMono-Regular,monospace; letter-spacing:.12em; }
-    #footer { position:static; width:auto; transform:none; display:flex; justify-content:space-between; padding:20px 0; border-top:1px solid #25465e; color:#5e829c; font:10px ui-monospace,SFMono-Regular,monospace; letter-spacing:.08em; text-align:left; }
+    .installer-log-title { margin-top:30px; color:#96a6dd; font:10px ui-monospace,SFMono-Regular,monospace; letter-spacing:.12em; }
+    #footer { position:static; width:auto; transform:none; display:flex; justify-content:space-between; padding:20px 0; border-top:1px solid #2a3572; color:#6674b8; font:10px ui-monospace,SFMono-Regular,monospace; letter-spacing:.08em; text-align:left; }
     #footer br { display:none; }
-    #cacheCorruptOverlay .card { border:1px solid #25465e; border-radius:3px; background:#0d2233; }
-    @media (max-width:760px) { .installer-shell { width:min(100% - 30px,560px); } .installer-header { height:64px; } .installer-main { display:block; } .installer-primary { padding:52px 0 44px; } .installer-side { padding:28px 0 50px; border-top:1px solid #25465e; border-left:0; } #footer { gap:14px; flex-direction:column; } }
+    #cacheCorruptOverlay .card { border:1px solid #2a3572; border-radius:3px; background:#111739; }
+    @media (max-width:760px) { .installer-shell { width:min(100% - 30px,560px); } .installer-header { height:64px; } .installer-main { display:block; } .installer-primary { padding:52px 0 44px; } .installer-side { padding:28px 0 50px; border-top:1px solid #2a3572; border-left:0; } #footer { gap:14px; flex-direction:column; } }
   </style>
 
   <style>
-    :root { --bg:#05060a; --panel:#0b0e16; --panel-border:rgba(255,255,255,.09); --text:#e7ebf3; --text-dim:#7d899d; --text-dimmer:#4b5568; --accent:#38bdf8; --accent-glow:rgba(56,189,248,.45); --success:#34d399; --success-glow:rgba(52,211,153,.45); --error:#f87171; --error-glow:rgba(248,113,113,.45); --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace; --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; }
+    :root { --bg:#070b22; --panel:#111739; --panel-border:rgba(150,170,255,.16); --text:#eef3ff; --text-dim:#9aa9dd; --text-dimmer:#5f6fa6; --accent:#6fd6ff; --accent-glow:rgba(111,214,255,.45); --accent-2:#ff8ad8; --accent-2-glow:rgba(255,138,216,.4); --success:#34d399; --success-glow:rgba(52,211,153,.45); --error:#fb7185; --error-glow:rgba(251,113,133,.45); --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace; --sans:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; }
     html, body { height:100%; }
-    body { font-family:var(--sans); background:var(--bg); color:var(--text); display:flex; align-items:center; justify-content:center; min-height:100%; overflow:hidden; position:relative; text-align:left; }
-    body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:34px 34px; mask-image:radial-gradient(circle at 60% 40%,#000 0%,transparent 72%); }
+    body { font-family:var(--sans); background:var(--bg); background-image:radial-gradient(60% 55% at 85% 12%,rgba(255,138,216,.10),transparent 70%),radial-gradient(55% 50% at 10% 88%,rgba(111,214,255,.12),transparent 70%),linear-gradient(160deg,#0c1236 0%,#070b22 55%,#0b0a2a 100%); color:var(--text); display:flex; align-items:center; justify-content:center; min-height:100%; overflow:hidden; position:relative; text-align:left; }
+    body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(rgba(160,175,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(160,175,255,.05) 1px,transparent 1px); background-size:34px 34px; mask-image:radial-gradient(circle at 60% 40%,#000 0%,transparent 72%); }
     .installer-shell { position:relative; z-index:1; width:100%; min-height:0; margin:0; display:block; }
     .installer-header { display:none; }
-    .installer-main { display:block; width:100%; max-width:27rem; margin:0 auto; padding:1.75rem 1.9rem 1.9rem; border-radius:10px; background:var(--panel); border:1px solid var(--panel-border); box-shadow:0 24px 60px rgba(0,0,0,.55); overflow:hidden; position:relative; }
-    .installer-main::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:var(--accent); box-shadow:0 0 10px var(--accent-glow); }
+    .installer-main { display:block; width:100%; max-width:27rem; margin:0 auto; padding:1.75rem 1.9rem 1.9rem; border-radius:14px; background:var(--panel); border:1px solid var(--panel-border); box-shadow:0 24px 70px rgba(3,6,25,.65); overflow:hidden; position:relative; }
+    .installer-main::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent) 0%,#a78bfa 50%,var(--accent-2) 100%); box-shadow:0 0 14px var(--accent-glow); }
     .installer-primary { padding:0; }
-    .installer-index { display:flex; align-items:center; gap:.5rem; margin:0 0 1.4rem; color:var(--text-dimmer); font:600 .66rem var(--mono); letter-spacing:.16em; text-transform:uppercase; }
-    .installer-index::before { content:""; width:.5rem; height:.5rem; border-radius:50%; background:var(--accent); box-shadow:0 0 6px var(--accent-glow); }
+    .installer-index { display:flex; align-items:center; gap:.5rem; margin:0 0 1.4rem; color:#8fc9ff; font:600 .66rem var(--mono); letter-spacing:.16em; text-transform:uppercase; }
+    .installer-index::before { content:""; width:.5rem; height:.5rem; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 0 8px var(--accent-glow); }
     .installer-primary h1 { display:none; }
     .installer-primary #status { margin:0 0 .4rem; color:var(--text); font-size:1.3rem; font-weight:700; letter-spacing:-.01em; }
     .installer-primary #detail { margin:0; color:var(--text-dim); font-size:.92rem; line-height:1.55; }
     .installer-progress-label { display:flex; align-items:center; justify-content:space-between; margin-top:1.4rem; color:var(--text-dimmer); font:600 .68rem var(--mono); letter-spacing:.08em; }
-    #progress { width:100%; max-width:none; height:.6rem; margin:.55rem 0 0; border-radius:3px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.07); }
-    #progressBar { background:var(--accent); background-image:linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 8px); background-size:8px 100%; }
+    #progress { width:100%; max-width:none; height:.6rem; margin:.55rem 0 0; border-radius:999px; background:rgba(160,170,255,.10); border:1px solid rgba(150,170,255,.14); overflow:hidden; }
+    #progressBar { background:linear-gradient(90deg,#56c8ff 0%,#a78bfa 55%,#ff8ad8 100%); box-shadow:0 0 12px rgba(150,160,255,.55); }
     #percent { position:static; display:block; width:auto; height:auto; color:var(--text-dim); font:600 .68rem var(--mono); text-shadow:none; }
     #cacheActions { margin-top:1.25rem; }
-    #cacheButton { width:100%; margin:0; padding:.75rem 1rem; border-radius:7px; color:var(--success); background:rgba(52,211,153,.08); border:1px solid rgba(52,211,153,.4); font:700 .92rem var(--sans); cursor:pointer; }
-    #cacheButton:hover { background:rgba(52,211,153,.15); }
+    #cacheButton { width:100%; margin:0; padding:.75rem 1rem; border-radius:9px; border:0; color:#08102c; background:linear-gradient(90deg,#6fd6ff 0%,#a78bfa 55%,#ff8ad8 100%); font:800 .92rem var(--sans); cursor:pointer; box-shadow:0 0 18px rgba(140,150,255,.35); }
+    #cacheButton:hover { filter:brightness(1.08); }
     .installer-side { display:block; padding:0; border:0; }
     .installer-side-head, .installer-asset, .installer-log-title { display:none; }
-    #logContainer { display:block; width:100%; height:8rem; min-height:0; margin-top:1.1rem; padding:.6rem .7rem; background:#000; border:1px solid rgba(255,255,255,.06); border-radius:6px; color:#7fa0bd; font:.7rem/1.5 var(--mono); }
+    #logContainer { display:block; width:100%; height:8rem; min-height:0; margin-top:1.1rem; padding:.6rem .7rem; background:#060a1e; border:1px solid rgba(150,170,255,.14); border-radius:8px; color:#8fa6d8; font:.7rem/1.5 var(--mono); }
     #logContainer[hidden] { display:none !important; }
     #footer { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); width:auto; padding:0; border:0; color:var(--text-dimmer); font:.62rem var(--mono); letter-spacing:.06em; text-align:center; white-space:nowrap; z-index:5; }
     #footer br { display:none; }
-    #cacheCorruptOverlay .card { background:var(--panel); border:1px solid rgba(251,191,36,.3); border-radius:10px; }
+    #cacheCorruptOverlay .card { background:var(--panel); border:1px solid rgba(255,138,216,.35); border-radius:14px; }
     @media (max-width:680px) { body { height:auto; min-height:100%; display:block; overflow:auto; padding:1rem 0 3rem; } .installer-main { margin:1rem; max-width:none; width:auto; } #footer { position:static; transform:none; width:100%; white-space:normal; padding:1rem; } }
   </style>
 
@@ -383,7 +383,7 @@
       <aside class="installer-side">
         <div class="installer-side-head"><span>ASSET MANIFEST</span><span>OFFLINE</span></div>
         <div class="installer-asset"><i class="installer-asset-dot"></i><div><div class="installer-asset-name">ElNino</div><div class="installer-asset-path">/elnino/index.html</div></div><span class="installer-asset-state">READY</span></div>
-        <div class="installer-asset"><i class="installer-asset-dot"></i><div><div class="installer-asset-name">Payload Manager</div><div class="installer-asset-path">/elnino/pldmgr-ng_v0.7.8.elf</div></div><span class="installer-asset-state">READY</span></div>
+        <div class="installer-asset"><i class="installer-asset-dot"></i><div><div class="installer-asset-name">Payload Manager</div><div class="installer-asset-path">/elnino/payloads/pldmgr_v0.6.6.elf</div></div><span class="installer-asset-state">READY</span></div>
         <div class="installer-asset"><i class="installer-asset-dot"></i><div><div class="installer-asset-name">Homescreen app</div><div class="installer-asset-path">/app/index.html</div></div><span class="installer-asset-state">PENDING</span></div>
         <div class="installer-log-title">INSTALLER LOG</div>
         <div id="logContainer" hidden></div>

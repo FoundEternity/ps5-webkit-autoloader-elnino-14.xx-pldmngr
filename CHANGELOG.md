@@ -21,11 +21,15 @@ All notable changes to this project will be documented in this file.
   to 14.23, instead of just reporting them as unsupported. Wobkot Relapse
   itself is unchanged and still only covers 3.00-13.60; this does not add a
   kernel exploit for 14.x to this repository.
-* ElNino mirror: Payload Manager NG v0.7.8 replaces v0.6.6 as the cached
-  payload handed to elfldr after a successful jailbreak. The ElNino scripts
-  pick up the eymenhuda fork timing tuning (5 ms p12 wait, 10 ms busy-wait
-  cap, optional `[time]` phase report with `?timing=0` to silence it); the
-  handoff flow is unchanged.
+* ElNino mirror: the cached payload handed to elfldr after a successful
+  jailbreak is the Payload Manager v0.6.6 build compiled with the latest
+  14.xx SDK (`payloads/pldmgr_v0.6.6.elf`, replacing NG v0.7.8). The ElNino
+  scripts keep the eymenhuda fork timing tuning (5 ms p12 wait, 10 ms
+  busy-wait cap, optional `[time]` phase report with `?timing=0` to silence
+  it); the handoff flow is unchanged.
+* New Eternity colour scheme across the installer, homescreen pointer and
+  ElNino pages to match the v1.1 icon: midnight-indigo background and
+  panels, cyan -> violet -> pink gradient accents, pink secondary highlight.
 
 ## [v0.9.0] - 2026-12-07
 
