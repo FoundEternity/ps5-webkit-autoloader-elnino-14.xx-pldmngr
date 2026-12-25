@@ -30,6 +30,8 @@ All notable changes to this project will be documented in this file.
 * New Eternity colour scheme across the installer, homescreen pointer and
   ElNino pages to match the v1.1 icon: midnight-indigo background and
   panels, cyan -> violet -> pink gradient accents, pink secondary highlight.
+* Supported-firmware labels on the installer and homescreen pointer pages
+  now read `14.00 - 14.43`.
 
 ## [v0.9.0] - 2026-12-07
 
