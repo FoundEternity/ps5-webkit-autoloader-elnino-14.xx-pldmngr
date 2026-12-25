@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+* ElNino mirror updated for PS5 14.40 and 14.42: upstream offsets and
+  calibration files, 14.40-capable elfldr and payload manager binaries,
+  and the firmware gates on the installer/pointer pages and HTTP server
+  now accept 14.40-14.42. Payload Manager auto-handoff after ElNino is
+  unchanged.
 * Unsupported-firmware messaging on the installer and homescreen-pointer pages
   now links to [ElNino](https://breadjs.github.io/elnino/) for firmware 14.00
   to 14.23, instead of just reporting them as unsupported. Wobkot Relapse

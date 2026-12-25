@@ -79,7 +79,7 @@ function load_script(src) {
 async function main() {
   await load_script('src/core.js');
   logger.init();
-  logger.info('Autoloader build r4 \u2014 pldmgr handoff armed');
+  logger.info('Autoloader build r5 \u2014 pldmgr handoff armed');
 
   const auto_load_payload_manager = /(?:\?|&)auto=pldmgr\b/.test(window.location.search);
   // The auto mode uses the browser HTTP handoff after success. It must not

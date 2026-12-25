@@ -474,7 +474,7 @@
   if (!match && fwArg) {
     match = ['PlayStation 5/' + fwArg, fwArg];
   }
-  var elninoCovered = !!match && (match[1] >= 14.00 && match[1] <= 14.23);
+  var elninoCovered = !!match && ((match[1] >= 14.00 && match[1] <= 14.23) || (match[1] >= 14.40 && match[1] <= 14.42));
   var unsupported = !!match && !elninoCovered;
 
   // offerRepair defaults to true; pass false to report a failure without
@@ -567,7 +567,7 @@
 
   // ElNino is mirrored into the same-origin AppCache at this path. A direct
   // cross-origin AppCache entry for breadjs.github.io is not allowed, so the
-  // 14.00-14.23 path must cache first and then open the local copy.
+  // 14.00-14.42 path must cache first and then open the local copy.
   var ELNINO_URL = '/elnino/index.html';
 
   if (elninoCovered) {
@@ -576,7 +576,7 @@
   } else if (unsupported) {
     status.textContent = 'Unsupported firmware ' + match[1];
     status.className = 'error';
-    detail.textContent = 'Supported firmware: 14.00 - 14.23.';
+    detail.textContent = 'Supported firmware: 14.00 - 14.23, 14.40 - 14.42.';
     progress.hidden = true;
     percent.hidden = true;
     cacheButton.hidden = true;
