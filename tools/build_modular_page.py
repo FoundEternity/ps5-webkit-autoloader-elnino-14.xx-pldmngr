@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the modular PS5 WebKit Autoloader page directory.
+"""Build the modular Eternity ElNino Autoloader page directory.
 
 Stages the modular frontend files into an output directory so they can be
 served normally via HTTP or cached individually via AppCache:

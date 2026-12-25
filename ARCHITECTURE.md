@@ -1,4 +1,4 @@
-# WebKit Autoloader architecture
+# Eternity ElNino Autoloader architecture
 
 This repository installs an offline homescreen app and bundles a modular HTML
 page built by `third_party/ps5-webkit-remote-loader`. It also mirrors a pinned

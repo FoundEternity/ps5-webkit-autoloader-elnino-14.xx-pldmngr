@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+* Renamed the project to **Eternity ElNino Autoloader** and bumped the
+  autoloader version to **1.1**: homescreen app name, installer/pointer/page
+  titles, manifest header, native log/notification strings, and the cached
+  content path (`/app/1.1/`).
+* New homescreen icon from `assets/icon-master.jpg`; `tools/gen_icons.py`
+  now renders `icon0.png` and `icon.ico` from the raster master.
 * ElNino mirror updated for PS5 14.40 and 14.42: upstream offsets and
   calibration files, 14.40-capable elfldr and payload manager binaries,
   and the firmware gates on the installer/pointer pages and HTTP server

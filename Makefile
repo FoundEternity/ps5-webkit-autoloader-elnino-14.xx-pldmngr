@@ -67,7 +67,7 @@ test-native:
 	$(PYTHON) $(LOADER)/tools/installer_common_test.py
 
 icons: $(ICONS) $(INSTALLER_LOGO)
-assets/icon0.png: assets/icon.svg tools/gen_icons.py
+assets/icon0.png: assets/icon-master.jpg tools/gen_icons.py
 	$(PYTHON) tools/gen_icons.py
 assets/icon.ico: assets/icon0.png
 	@test -f $@ || $(PYTHON) tools/gen_icons.py
